@@ -1,0 +1,146 @@
+.app {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: var(--space-xxl) var(--space-xl) var(--space-section);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-sub {
+  color: var(--color-slate);
+}
+
+/* === СТИЛИ ДЛЯ ПЕРЕКЛЮЧАТЕЛЯ ЯЗЫКОВ === */
+.lang-switcher {
+  display: flex;
+  gap: 4px;
+  /* margin-left: auto сдвигает переключатель максимально вправо к поиску */
+  margin-left: auto; 
+  background: var(--color-soft-stone, #f5f5f5);
+  padding: 4px;
+  border-radius: var(--radius-xl, 12px);
+  border: 1px solid var(--color-hairline, rgba(0, 0, 0, 0.06));
+}
+
+.lang-switcher button {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-slate, #666);
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: var(--radius-lg, 8px);
+  transition: all 0.2s ease;
+  line-height: 1;
+  text-transform: uppercase; /* Делает tm, ru, en заглавными */
+}
+
+.lang-switcher button:hover {
+  color: var(--color-primary, #113129);
+}
+
+/* Стиль для активного выбранного языка */
+.lang-switcher button.active-lang {
+  background: #ffffff;
+  color: var(--color-primary, #113129);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+/* ===================================== */
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  flex: 1;
+}
+
+.app-footer {
+  color: var(--color-muted);
+  text-align: center;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: 100px var(--space-xl);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: var(--color-soft-stone);
+}
+
+.status-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--color-hairline);
+  border-top-color: var(--color-primary);
+  animation: spin-status 0.8s linear infinite;
+}
+
+@keyframes spin-status {
+  to { transform: rotate(360deg); }
+}
+
+.forecast-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.daily-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.range-limit-note {
+  color: var(--color-muted);
+}
+
+.status-error-text {
+  color: var(--color-body-muted);
+}
+
+.status-retry {
+  margin-top: var(--space-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-pill);
+  padding: 10px 22px;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: var(--space-xl) var(--space-lg) var(--space-xxl);
+  }
+  
+  /* На мобильных экранах возвращаем переключатель в общий поток */
+  .lang-switcher {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}

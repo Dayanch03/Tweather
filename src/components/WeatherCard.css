@@ -1,0 +1,136 @@
+.weather-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 420px;
+  isolation: isolate;
+}
+
+
+.rain-drops-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1; 
+  pointer-events: none; 
+}
+
+.rain-drop {
+  position: absolute;
+  top: -20px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.4));
+  width: 1.5px;
+  height: 18px;
+  opacity: 0.7;
+  animation: fallDrop linear infinite;
+}
+
+
+@keyframes fallDrop {
+  0% {
+    transform: translateY(0) translateX(0) skewX(-15deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(440px) translateX(-60px) skewX(-15deg);
+    opacity: 0;
+  }
+}
+
+.weather-card-overlay {
+  position: relative;
+  z-index: 2; 
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-xxl);
+  color: var(--color-on-dark);
+}
+
+.weather-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.location-label {
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.date-label {
+  opacity: 0.7;
+  text-align: right;
+  text-transform: capitalize;
+}
+
+.weather-card-main {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.temp-display {
+  color: var(--color-on-dark);
+}
+
+.weather-card-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: var(--space-sm);
+}
+
+.feels-like {
+  opacity: 0.75;
+}
+
+.weather-card-range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  opacity: 0.8;
+}
+
+.range-divider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 640px) {
+  .weather-card {
+    min-height: 340px;
+  }
+  .weather-card-overlay {
+    padding: var(--space-xl);
+  }
+  @keyframes fallDrop {
+    0% {
+      transform: translateY(0) translateX(0) skewX(-15deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.7;
+    }
+    90% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(360px) translateX(-40px) skewX(-15deg);
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,239 @@
+.weather-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ---------- Ясно, день ---------- */
+.scene-clear-day {
+  background: linear-gradient(180deg, #1a5c4f 0%, var(--color-deep-green) 100%);
+}
+
+.sun {
+  position: absolute;
+  top: 18%;
+  right: 14%;
+  width: 120px;
+  height: 120px;
+}
+
+.sun.small {
+  width: 70px;
+  height: 70px;
+  top: 12%;
+  right: 20%;
+}
+
+.sun-core {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd9a8, var(--weather-sun));
+  box-shadow: 0 0 60px 10px rgba(255, 119, 89, 0.45);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.sun-rays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgba(255, 173, 155, 0.28) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+  animation: spin 60s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Ясно, ночь ---------- */
+.scene-clear-night {
+  background: linear-gradient(180deg, #0d2436 0%, var(--color-dark-navy) 100%);
+}
+
+.moon {
+  position: absolute;
+  top: 16%;
+  right: 16%;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fdfdf6, #e4e4d8);
+  box-shadow: 0 0 40px 4px rgba(253, 253, 246, 0.25);
+}
+
+.moon-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+}
+.moon-crater.c1 { width: 18px; height: 18px; top: 20%; left: 22%; }
+.moon-crater.c2 { width: 10px; height: 10px; top: 55%; left: 55%; }
+.moon-crater.c3 { width: 14px; height: 14px; top: 30%; left: 60%; }
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* ---------- Облака (общие) ---------- */
+.scene-partly-cloudy,
+.scene-cloudy,
+.scene-cloudy-night {
+  background: linear-gradient(180deg, #1a5c4f 0%, var(--color-deep-green) 100%);
+}
+.scene-cloudy-night {
+  background: linear-gradient(180deg, #14324a 0%, var(--color-dark-navy) 100%);
+}
+
+.cloud {
+  position: absolute;
+  left: -30%;
+  width: 200px;
+  height: 60px;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translateX(0) scale(var(--s, 1)); }
+  to { transform: translateX(160vw) scale(var(--s, 1)); }
+}
+
+.cloud-puff {
+  position: absolute;
+  bottom: 0;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.9);
+}
+.cloud.dense .cloud-puff { background: rgba(238, 236, 231, 0.85); }
+.cloud.pale .cloud-puff { background: rgba(241, 245, 255, 0.9); }
+.cloud.storm .cloud-puff { background: rgba(117, 117, 138, 0.75); }
+
+.cloud-puff.a { width: 90px; height: 50px; left: 0; }
+.cloud-puff.b { width: 70px; height: 70px; left: 55px; bottom: 10px; }
+.cloud-puff.c { width: 60px; height: 40px; left: 120px; }
+
+.cloud.low { top: 30% !important; }
+
+/* ---------- Дождь ---------- */
+.scene-rain {
+  background: linear-gradient(180deg, #0e3a45 0%, #072633 100%);
+}
+
+.rain-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.raindrop {
+  position: absolute;
+  top: -10%;
+  width: 2px;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(24, 99, 220, 0), rgba(180, 210, 255, 0.85));
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10%); opacity: 0; }
+  10% { opacity: 1; }
+  to { transform: translateY(120%); opacity: 0.4; }
+}
+
+/* ---------- Гроза ---------- */
+.scene-storm {
+  background: linear-gradient(180deg, #1c1c2e 0%, #0d0d1a 100%);
+}
+
+.storm-drop {
+  background: linear-gradient(180deg, rgba(76, 110, 230, 0), rgba(200, 210, 255, 0.9));
+  height: 28px;
+}
+
+.lightning {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  animation: flash 6s ease-in-out infinite;
+}
+
+@keyframes flash {
+  0%, 92%, 100% { opacity: 0; }
+  93% { opacity: 0.8; }
+  94% { opacity: 0.1; }
+  95% { opacity: 0.6; }
+  96% { opacity: 0; }
+}
+
+/* ---------- Снег ---------- */
+.scene-snow {
+  background: linear-gradient(180deg, #1c3a4a 0%, #0f2733 100%);
+}
+
+.snow-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -5%;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.9;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  from { transform: translate(0, -5%) rotate(0deg); }
+  to { transform: translate(var(--drift), 110vh) rotate(360deg); }
+}
+
+/* ---------- Туман ---------- */
+.scene-fog {
+  background: linear-gradient(180deg, #6b7280 0%, #4b5563 100%);
+}
+
+.fog-band {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(6px);
+  animation: fogdrift 24s ease-in-out infinite;
+}
+
+.band-0 { top: 20%; animation-duration: 22s; }
+.band-1 { top: 42%; animation-duration: 28s; animation-direction: reverse; }
+.band-2 { top: 62%; animation-duration: 26s; }
+.band-3 { top: 80%; animation-duration: 32s; animation-direction: reverse; }
+
+@keyframes fogdrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8%); }
+}
